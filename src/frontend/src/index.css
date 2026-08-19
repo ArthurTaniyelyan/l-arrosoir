@@ -1,0 +1,332 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== L'Arrosoir — Fonts ===== */
+/* Polices chargées via Google Fonts <link> dans index.html.
+   Les @font-face locales vers /assets/fonts/*.woff2 sont retirées :
+   les fichiers n'existent pas (404 + OTS parsing error). */
+
+@layer base {
+  :root {
+    /* Typographie L'Arrosoir — Nunito (corps) + Lora (titres) principales */
+    --font-display: "Lora", serif;
+    --font-body: "Nunito", sans-serif;
+    --font-cta: "Nunito", sans-serif;
+    --font-subtitle: "Lora", serif;
+    --font-mono: monospace;
+    --radius: 1.25rem;
+
+    /* ===== Tokens OKLCH — Charte Rose-Pêche Organique L'Arrosoir ===== */
+    /* Crème chaud — fond principal (pas blanc froid) */
+    --background: 0.96 0.018 70;
+    /* Brun chaud foncé — texte principal (pas de noir) */
+    --foreground: 0.28 0.03 45;
+
+    /* Crème très clair — cartes */
+    --card: 0.98 0.012 60;
+    --card-foreground: 0.28 0.03 45;
+    /* Crème très clair — popovers */
+    --popover: 0.98 0.012 60;
+    --popover-foreground: 0.28 0.03 45;
+
+    /* Rose-pêche #E79B7F — primaire */
+    --primary: 0.75 0.09 45;
+    --primary-foreground: 0.98 0.012 60;
+    /* Rose-pêche clair — secondaire */
+    --secondary: 0.9 0.04 55;
+    --secondary-foreground: 0.32 0.04 45;
+
+    /* Beige chaud — muted */
+    --muted: 0.88 0.03 60;
+    --muted-foreground: 0.42 0.03 45;
+
+    /* Pêche clair — accent */
+    --accent: 0.8 0.07 50;
+    --accent-foreground: 0.3 0.04 45;
+
+    /* Pêche saturé — coral (halos, traits décoratifs) — unifié au HAUT du logo L'Arrosoir (#E5C0AF) */
+    --coral: 0.83 0.05 50;
+    /* Brun chaud très foncé — ink (jamais noir pur dans les blocs) */
+    --ink: 0.3 0.03 45;
+    /* Brun chaud foncé — deep */
+    --deep: 0.35 0.03 45;
+
+    /* Variantes rose-pêche pour halos et dégradés */
+    --peach-light: 0.92 0.04 55;
+    --peach-soft: 0.88 0.05 50;
+    --peach-dark: 0.68 0.11 42;
+
+    --destructive: 0.58 0.16 25;
+    --destructive-foreground: 0.98 0.01 60;
+
+    --border: 0.9 0.025 55;
+    --input: 0.9 0.025 55;
+    --ring: 0.75 0.09 45;
+
+    --chart-1: 0.75 0.09 45;
+    --chart-2: 0.8 0.07 50;
+    --chart-3: 0.88 0.05 50;
+    --chart-4: 0.92 0.04 55;
+    --chart-5: 0.68 0.11 42;
+
+    --sidebar: 0.98 0.012 60;
+    --sidebar-foreground: 0.28 0.03 45;
+    --sidebar-primary: 0.75 0.09 45;
+    --sidebar-primary-foreground: 0.98 0.012 60;
+    --sidebar-accent: 0.9 0.04 55;
+    --sidebar-accent-foreground: 0.28 0.03 45;
+    --sidebar-border: 0.9 0.025 55;
+    --sidebar-ring: 0.75 0.09 45;
+  }
+
+  .dark {
+    /* Mode sombre — brun chaud foncé dominante (pas noir pur) */
+    --background: 0.3 0.03 45;
+    --foreground: 0.94 0.015 60;
+
+    --card: 0.35 0.03 45;
+    --card-foreground: 0.94 0.015 60;
+    --popover: 0.35 0.03 45;
+    --popover-foreground: 0.94 0.015 60;
+
+    --primary: 0.75 0.09 45;
+    --primary-foreground: 0.3 0.03 45;
+
+    --secondary: 0.4 0.04 50;
+    --secondary-foreground: 0.94 0.015 60;
+
+    --muted: 0.4 0.04 50;
+    --muted-foreground: 0.8 0.04 55;
+
+    --accent: 0.75 0.09 45;
+    --accent-foreground: 0.3 0.03 45;
+
+    --coral: 0.72 0.1 40;
+    --ink: 0.3 0.03 45;
+    --deep: 0.35 0.03 45;
+    --peach-light: 0.45 0.05 50;
+    --peach-soft: 0.42 0.05 50;
+    --peach-dark: 0.68 0.11 42;
+
+    --destructive: 0.58 0.16 25;
+    --destructive-foreground: 0.94 0.015 60;
+
+    --border: 0.42 0.03 50;
+    --input: 0.42 0.03 50;
+    --ring: 0.75 0.09 45;
+
+    --chart-1: 0.75 0.09 45;
+    --chart-2: 0.8 0.07 50;
+    --chart-3: 0.88 0.05 50;
+    --chart-4: 0.92 0.04 55;
+    --chart-5: 0.68 0.11 42;
+
+    --sidebar: 0.35 0.03 45;
+    --sidebar-foreground: 0.94 0.015 60;
+    --sidebar-primary: 0.75 0.09 45;
+    --sidebar-primary-foreground: 0.3 0.03 45;
+    --sidebar-accent: 0.4 0.04 50;
+    --sidebar-accent-foreground: 0.94 0.015 60;
+    --sidebar-border: 0.42 0.03 50;
+    --sidebar-ring: 0.75 0.09 45;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    /* Fond unifié — couleur exacte du HAUT du logo L'Arrosoir (#E5C0AF = oklch 0.83 0.05 50).
+       Une seule couleur corail uniforme sur TOUTE la page, identique au logo. */
+    background-color: oklch(0.83 0.05 50);
+    background-attachment: fixed;
+    @apply text-foreground font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .font-cta {
+    font-family: var(--font-cta);
+  }
+  .font-subtitle {
+    font-family: var(--font-subtitle);
+  }
+  /* Brand typography — déplacé depuis styles/brand.css */
+  .font-lora {
+    font-family: "Lora", Georgia, "Times New Roman", serif;
+  }
+  .font-nunito {
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .font-inter {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .font-cormorant {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  }
+  .text-coral {
+    color: oklch(var(--coral));
+  }
+  .text-ink {
+    color: oklch(var(--ink));
+  }
+  .text-deep {
+    color: oklch(var(--deep));
+  }
+  .bg-coral {
+    background-color: oklch(var(--coral));
+  }
+  .bg-ink {
+    background-color: oklch(var(--ink));
+  }
+  .bg-deep {
+    background-color: oklch(var(--deep));
+  }
+
+  /* ===== Rose-pêche — variantes utilitaires ===== */
+  .bg-peach-light {
+    background-color: oklch(var(--peach-light));
+  }
+  .bg-peach-soft {
+    background-color: oklch(var(--peach-soft));
+  }
+  .bg-peach-dark {
+    background-color: oklch(var(--peach-dark));
+  }
+  .text-peach-dark {
+    color: oklch(var(--peach-dark));
+  }
+  .text-peach {
+    color: oklch(var(--primary));
+  }
+  .border-peach {
+    border-color: oklch(var(--primary));
+  }
+
+  /* ===== Formes de bulles irrégulières (blob shapes) ===== */
+  /* Border-radius asymétrique pour formes organiques douces */
+  .blob-1 {
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+  }
+  .blob-2 {
+    border-radius: 40% 60% 70% 30% / 50% 60% 40% 50%;
+  }
+  .blob-3 {
+    border-radius: 58% 42% 38% 62% / 42% 58% 42% 58%;
+  }
+  .blob-4 {
+    border-radius: 70% 30% 50% 50% / 45% 55% 45% 55%;
+  }
+  .blob-5 {
+    border-radius: 35% 65% 55% 45% / 60% 40% 60% 40%;
+  }
+  /* Variante via clip-path pour bulles plus organiques */
+  .blob-clip-1 {
+    clip-path: path(
+      "M 50,0 C 80,5 95,30 95,55 C 95,85 70,100 50,95 C 25,90 5,75 5,50 C 5,20 25,0 50,0 Z"
+    );
+  }
+
+  /* ===== Halos rose-pêche autour des photos/logos ===== */
+  .halo-peach {
+    box-shadow: 0 0 0 8px oklch(var(--peach-light) / 0.6), 0 0 0 16px
+      oklch(var(--peach-light) / 0.3), 0 12px 32px -8px
+      oklch(var(--peach-dark) / 0.25);
+  }
+  .halo-peach-soft {
+    box-shadow: 0 0 0 6px oklch(var(--peach-soft) / 0.5), 0 8px 24px -6px
+      oklch(var(--peach-dark) / 0.2);
+  }
+  .halo-peach-glow {
+    box-shadow: 0 0 40px -4px oklch(var(--primary) / 0.45), 0 0 80px -10px
+      oklch(var(--peach-soft) / 0.3);
+  }
+
+  /* Cercle photo avec halo pêche intégré */
+  .photo-halo {
+    position: relative;
+  }
+  .photo-halo::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    background: radial-gradient(
+      circle at center,
+      oklch(var(--peach-light) / 0.7) 0%,
+      oklch(var(--peach-soft) / 0.4) 60%,
+      transparent 100%
+    );
+    z-index: -1;
+    filter: blur(8px);
+  }
+
+  /* ===== Traits décoratifs manuscrits sous les noms ===== */
+  /* Trait artistique légèrement courbé (style virgule) — SVG path courbé */
+  .name-underline {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.85rem;
+  }
+  .name-underline::after {
+    content: "";
+    position: absolute;
+    left: 6%;
+    bottom: 0;
+    width: 62%;
+    height: 10px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'><path d='M2 7 C 30 2, 70 2, 100 6 C 108 7, 114 8, 118 10' stroke='%23E79B7F' stroke-width='2.4' stroke-linecap='round' fill='none' opacity='0.9'/></svg>");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    opacity: 0.95;
+    pointer-events: none;
+  }
+
+  /* ===== Dégradés rose-pêche réutilisables ===== */
+  .bg-peach-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--peach-light)) 0%,
+      oklch(var(--peach-soft)) 100%
+    );
+  }
+  .bg-peach-radial {
+    background: radial-gradient(
+      circle at 30% 20%,
+      oklch(var(--peach-light) / 0.6) 0%,
+      oklch(var(--background)) 70%
+    );
+  }
+  .text-peach-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--peach-dark)) 0%,
+      oklch(var(--primary)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* ===== Surface douce sans noir ===== */
+  .surface-soft {
+    background-color: oklch(var(--peach-light) / 0.35);
+    border: 1px solid oklch(var(--primary) / 0.2);
+  }
+  .surface-cream {
+    background-color: oklch(var(--card));
+    border: 1px solid oklch(var(--border) / 0.6);
+  }
+}

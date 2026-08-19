@@ -1,0 +1,3 @@
+/* brand.css vidé — les classes de typographie ont été déplacées
+   dans le bloc @layer utilities de index.css. Ce fichier n'est plus
+   importé par App.tsx et est conservé vide pour éviter tout résidu. */
